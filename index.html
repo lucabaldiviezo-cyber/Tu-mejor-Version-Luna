@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesorías Luna Fitness - Tu Mejor Versión</title>
+    <style>
+        /* --- ESTILOS GENERALES Y VARIABLES --- */
+        :root {
+            --bg-color: #0d0d11;
+            --card-bg: #13131a;
+            --text-color: #ffffff;
+            --text-muted: #b3b3b3;
+            --primary-neon: #991b1b; /* ROJO OSCURO/ELEGANTE (Carmesí quemado) */
+            --accent-purple: #7f1d1d; /* ROJO MÁS OSCURO PARA DETALLES */
+            --border-color: #22222a;
+            --shadow-color: rgba(153, 27, 27, 0.25); /* SOMBRA ATENUADA */
+        }
+
+        /* Variables para el Modo Claro */
+        [data-theme="light"] {
+            --bg-color: #f5f5f7;
+            --card-bg: #ffffff;
+            --text-color: #1d1d1f;
+            --text-muted: #6e6e73;
+            --border-color: #e5e5ea;
+            --shadow-color: rgba(153, 27, 27, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- BOTÓN CONFIGURACIÓN / THEME TOGGLE --- */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- BOTONES --- */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-neon);
+            color: white;
+            padding: 14px 32px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #b91c1c; /* UN ROJO APENAS MÁS CLARO AL HOVER SIN LLEGAR A SER MOLESTO */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--text-color);
+            padding: 14px 32px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 6px;
+            border: 2px solid var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            transform: translateY(-3px);
+        }
+
+        /* --- MARQUESINA --- */
+        .marquee {
+            background-color: var(--primary-neon);
+            color: white;
+            padding: 12px 0;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* --- HERO --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 90vh;
+            gap: 40px;
+            padding-top: 100px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-subtitle {
+            color: var(--primary-neon);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero-title span {
+            color: var(--primary-neon);
+        }
+
+        .hero-description {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: transform 0.5s ease;
+        }
+        .hero-image:hover img {
+            transform: scale(1.02);
+        }
+
+        /* --- SECCIÓN PROBLEMAS --- */
+        .identified-section {
+            background-color: var(--card-bg);
+            opacity: 0.98;
+            padding: 90px 0;
+            text-align: center;
+            transition: background-color 0.4s ease;
+        }
+
+        .section-tag {
+            color: var(--primary-neon);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-top: 10px;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        .grid-problems {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            text-align: left;
+        }
+
+        .problem-card {
+            background-color: var(--bg-color);
+            padding: 35px 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-top: 4px solid var(--primary-neon);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .problem-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-neon);
+            opacity: 0.3;
+            margin-bottom: 15px;
+        }
+
+        .problem-title {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 15px;
+            min-height: 50px;
+        }
+
+        .problem-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .section-footer-text {
+            margin-top: 45px;
+            font-style: italic;
+            font-size: 1.15rem;
+        }
+
+        .section-footer-text span {
+            color: var(--primary-neon);
+            font-weight: bold;
+        }
+
+        /* --- COMPARATIVA --- */
+        .comparative-section {
+            padding: 90px 0;
+        }
+
+        .comparative-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .comp-box {
+            background-color: var(--card-bg);
+            padding: 45px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .comp-box.neon-border {
+            border: 1px solid var(--primary-neon);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .comp-title {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comp-title.bad { color: #ef4444; }
+        .comp-title.good { color: var(--primary-neon); }
+
+        .comp-list {
+            list-style: none;
+        }
+
+        .comp-list li {
+            margin-bottom: 20px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .comp-list li::before {
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .comp-list.bad-list li::before {
+            content: "✕";
+            color: #ef4444;
+        }
+
+        .comp-list.good-list li::before {
+            content: "✓";
+            color: #10b981;
+        }
+
+        /* --- SOBRE MI --- */
+        .about-section {
+            background-color: var(--card-bg);
+            padding: 90px 0;
+            transition: background-color 0.4s ease;
+        }
+
+        .about-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-images {
+            flex: 1;
+            display: flex;
+            gap: 15px;
+        }
+
+        .about-images img {
+            width: 50%;
+            border-radius: 8px;
+            object-fit: cover;
+            height: 400px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .about-content {
+            flex: 1.2;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .quote-box {
+            background-color: rgba(153, 27, 27, 0.08); 
+            border-left: 4px solid var(--primary-neon);
+            padding: 25px;
+            margin-top: 30px;
+            font-weight: bold;
+            font-size: 1.15rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* --- PRECIOS --- */
+        .pricing-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 900px;
+            margin: 50px auto;
+        }
+
+        .price-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 50px 35px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--primary-neon);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .plan-name {
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .price-val {
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .price-sub {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .discount-tag {
+            background-color: var(--primary-neon);
+            color: white;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- CÓMO FUNCIONA TRABAJO INTERACTIVO --- */
+        .steps-section {
+            background-color: var(--card-bg);
+            padding: 90px 0;
+            transition: background-color 0.4s ease;
+        }
+
+        .steps-wrapper {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .steps-list {
+            flex: 1;
+        }
+
+        .step-item {
+            background-color: var(--bg-color);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.3s ease;
+        }
+
+        .step-item.active {
+            border-color: var(--primary-neon);
+        }
+
+        .step-header {
+            padding: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0,0,0,0.05);
+            transition: background 0.3s;
+        }
+
+        .step-header::after {
+            content: "➔";
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        .step-item.active .step-header::after {
+            transform: rotate(90deg);
+            color: var(--primary-neon);
+        }
+
+        .step-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 22px;
+            color: var(--text-muted);
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+
+        .step-item.active .step-content {
+            max-height: 150px;
+            padding: 20px 22px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .steps-video-mock {
+            flex: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: #000;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .steps-video-mock img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.4s ease;
+        }
+
+        /* --- PREGUNTAS FRECUENTES --- */
+        .faq-section {
+            padding: 90px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            padding: 22px 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-color);
+        }
+
+        .faq-question::after {
+            content: "+";
+            color: var(--primary-neon);
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px; 
+            padding-bottom: 22px;
+            transition: max-height 0.3s cubic-bezier(1, 0, 1, 0);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        /* --- SECCIÓN CONTACTO INTEGRADA --- */
+        .contact-section {
+            text-align: center;
+            padding: 90px 20px;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            transition: background-color 0.4s ease;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 40px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-neon);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-color);
+        }
+
+        /* --- ANIMACIONES DE ENTRADA Y SCROLL (REVELACIÓN) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Retardos opcionales para elementos que aparecen en grupo (como las tarjetas) */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 900px) {
+            .hero, .comparative-grid, .about-wrapper, .pricing-grid, .steps-wrapper {
+                flex-direction: column;
+                grid-template-columns: 1fr;
+            }
+            .grid-problems {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            .about-images {
+                width: 100%;
+            }
+            .steps-video-mock, .steps-video-mock img {
+                height: 280px;
+                min-height: 280px;
+            }
+        }
+        @media (max-width: 600px) {
+            .grid-problems {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" id="themeBtn" title="Cambiar modo">⏾</button>
+
+    <section class="container hero reveal">
+        <div class="hero-text">
+            <p class="hero-subtitle">Entrenamiento & Nutrición Personalizada</p>
+            <h1 class="hero-title">Tu mejor versión no se espera, <br><span>se construye</span></h1>
+            <p class="hero-description">
+                Entrenamiento y nutrición 100% personalizada para aquellos que quieren resultados de verdad. Sin planes genéricos. Sin atajos. Solo el método que funciona.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn-primary">Empieza tu transformación</a>
+                <a href="#planes" class="btn-secondary">Ver planes</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://via.placeholder.com/450x600/13131a/ffffff?text=Andoni+Fitness" alt="Luna Fitness Físico">
+        </div>
+    </section>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            Personalizado + Nutrición a Medida + Resultados Reales + Sin Excusas + Luna Fitness + Entrenamiento Personalizado + Nutrición a Medida + Resultados Reales + Sin Excusas + Luna Fitness + &nbsp;
+        </div>
+    </div>
+
+    <section class="identified-section">
+        <div class="container">
+            <p class="section-tag">¿Te suena esto?</p>
+            <h2 class="section-title reveal">¿Te sientes identificado?</h2>
+            
+            <div class="grid-problems">
+                <div class="problem-card reveal">
+                    <div class="problem-number">01</div>
+                    <div class="problem-title">Entrenas sin ver cambios</div>
+                    <div class="problem-desc">Llevas meses yendo al gym pero tu cuerpo sigue igual. No sabes si estás entrenando bien ni si lo que comes tiene sentido.</div>
+                </div>
+                <div class="problem-card reveal delay-1">
+                    <div class="problem-number">02</div>
+                    <div class="problem-title">Dietas que no aguantas</div>
+                    <div class="problem-desc">Has probado dietas de internet, las de tus amigos, las de los boludos de YouTube. Ninguna encaja con tu vida real.</div>
+                </div>
+                <div class="problem-card reveal delay-2">
+                    <div class="problem-number">03</div>
+                    <div class="problem-title">Empiezas y abandonas</div>
+                    <div class="problem-desc">Arrancas motivado pero en 3 semanas ya estás saltándote días. Te falta estructura, seguimiento y alguien que te exija.</div>
+                </div>
+                <div class="problem-card reveal delay-3">
+                    <div class="problem-number">04</div>
+                    <div class="problem-title">Quieres más pero no sabes cómo</div>
+                    <div class="problem-desc">Sabes que tu cuerpo puede dar mucho más. Pero sin un plan real, estás perdiendo tiempo cada semana que pasa.</div>
+                </div>
+            </div>
+
+            <p class="section-footer-text reveal">Si has leído esto y te has sentido identificado, <span>estás exactamente donde tienes que estar.</span></p>
+        </div>
+    </section>
+
+    <section class="container comparative-section reveal">
+        <p class="section-tag" style="text-align: center;">La diferencia</p>
+        <h2 class="section-title" style="text-align: center;">Entre intentarlo y conseguirlo</h2>
+
+        <div class="comparative-grid">
+            <div class="comp-box">
+                <h3 class="comp-title bad">● Por tu cuenta</h3>
+                <ul class="comp-list bad-list">
+                    <li>Entrenas sin plan, sin progresión, sin lógica.</li>
+                    <li>Comes a ciegas. No sabes si estás en déficit o tirando dinero.</li>
+                    <li>Resultados lentos. Frustración. Abandono.</li>
+                    <li>Meses perdidos que no vuelven.</li>
+                </ul>
+            </div>
+            <div class="comp-box neon-border">
+                <h3 class="comp-title good">● Con Luna</h3>
+                <ul class="comp-list good-list">
+                    <li>Plan de entreno diseñado para tu nivel, cuerpo y objetivo.</li>
+                    <li>Nutrición adaptada a tu vida. Sin pasar hambre ni restricciones.</li>
+                    <li>Seguimiento semanal con ajustes constantes.</li>
+                    <li>Resultados visibles desde el primer mes.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section reveal">
+        <div class="container about-wrapper">
+            <div class="about-images">
+                <img src="https://via.placeholder.com/250x400/222/fff?text=Cambio+Antes" alt="Antes">
+                <img src="https://via.placeholder.com/250x400/991b1b/fff?text=Cambio+Despues" alt="Después">
+            </div>
+            <div class="about-content">
+                <p class="section-tag">Sobre Luna</p>
+                <h2 class="section-title" style="margin-bottom: 20px;">Quién está detrás de tu plan</h2>
+                <p>Soy Luna. Llevo muchos años entrenando, he ayudado a hombres y mujeres como tú a transformar su físico de verdad.</p>
+                <p>He visto a cientos de personas pasando por lo mismo que tú. Sé lo que es entrenar sin ver resultados. Sé lo que es no saber qué comer. Y por eso sé exactamente qué necesitas para salir de ahí trabajando conmigo.</p>
+                <p>No soy un coach que te manda un PDF y desaparece. Estoy contigo todos los días por WhatsApp, reviso tu progreso cada semana y ajusto tu plan en función de tus resultados reales.</p>
+                
+                <div class="quote-box">
+                    "No necesitas más motivación. Necesitas el plan correcto y alguien que no te deje fallarte a ti mismo."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="planes" class="container pricing-section">
+        <p class="section-tag">Elegi tu camino</p>
+        <h2 class="section-title reveal">Plan Completo Luna Fitness</h2>
+        
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 30px;" class="reveal">
+            Rutina 100% personalizada, nutrición a medida, corrección de técnica por video, contacto directo diario por WhatsApp y acceso a contenido exclusivo.
+        </p>
+
+        <div class="pricing-grid">
+            <div class="price-card reveal">
+                <div>
+                    <h3 class="plan-name">Trimestral</h3>
+                    <div class="price-val">30.000 $</div>
+                    <div class="price-sub">15.000 $ / mes</div>
+                </div>
+                <a href="#contacto" class="btn-secondary" style="margin-top: 20px;">Quiero Empezar</a>
+            </div>
+            <div class="price-card featured reveal delay-1">
+                <div>
+                    <span class="discount-tag">AHORRA 10.000 $</span>
+                    <h3 class="plan-name">Anual</h3>
+                    <div class="price-val">20.000 $</div>
+                    <div class="price-sub">10.000 $ / mes</div>
+                </div>
+                <a href="#contacto" class="btn-primary" style="margin-top: 20px;">Quiero Empezar</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="steps-section reveal">
+        <div class="container steps-wrapper">
+            <div class="steps-list">
+                <p class="section-tag">Cómo funciona</p>
+                <h2 class="section-title" style="margin-bottom: 30px;">Empezar es más fácil de lo que pensas</h2>
+                
+                <div class="step-item active" data-img="https://via.placeholder.com/500x400/991b1b/ffffff?text=[Formulario+Paso+1]">
+                    <div class="step-header">Paso 1 - Rellena el formulario</div>
+                    <div class="step-content">Cuéntame dónde estás, dónde quieres llegar y cómo es tu día a día. En 5 minutos tengo lo que necesito.</div>
+                </div>
+                <div class="step-item" data-img="https://via.placeholder.com/500x400/7f1d1d/ffffff?text=[Chat+WhatsApp+Paso+2]">
+                    <div class="step-header">Paso 2 - Hablamos por WhatsApp</div>
+                    <div class="step-content">Te escribo personalmente para conocer tu caso a fondo y resolver cualquier duda antes de empezar.</div>
+                </div>
+                <div class="step-item" data-img="https://via.placeholder.com/500x400/13131a/ffffff?text=[Diseñando+Plan+Paso+3]">
+                    <div class="step-header">Paso 3 - Diseño tu plan</div>
+                    <div class="step-content">Creo tu rutina de entreno y tu plan de nutrición desde cero, pensado únicamente para ti.</div>
+                </div>
+                <div class="step-item" data-img="https://via.placeholder.com/500x400/22222a/ffffff?text=[Entrega+48h+Paso+4]">
+                    <div class="step-header">Paso 4 - Recibes todo en 48h</div>
+                    <div class="step-content">Plan listo, explicado y preparado para que arranques sin complicaciones.</div>
+                </div>
+                <div class="step-item" data-img="https://via.placeholder.com/500x400/0d0d11/ffffff?text=[Evolución+Paso+5]">
+                    <div class="step-header">Paso 5 - Avanzamos juntos</div>
+                    <div class="step-content">Cada semana revisamos tu progreso, ajustamos lo que haga falta. Tú pones el trabajo, yo pongo la dirección.</div>
+                </div>
+            </div>
+            
+            <div class="steps-video-mock">
+                <img id="stepImage" src="https://via.placeholder.com/500x400/991b1b/ffffff?text=[Formulario+Paso+1]" alt="Visualización interactiva del paso">
+            </div>
+        </div>
+    </section>
+
+    <section class="container faq-section reveal">
+        <p class="section-tag" style="text-align: center;">Preguntas Frecuentes</p>
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">Dudas comunes antes de arrancar</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">¿Cuánto tardo en ver resultados?</div>
+            <div class="faq-answer">Los primeros cambios los notas entre las 4 y 6 semanas. Pero desde la primera semana ya estás entrenando y comiendo con un plan hecho para ti.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿Necesito experiencia en el gym?</div>
+            <div class="faq-answer">No. Da igual si empezas de cero o si llevas años entrenando. Tu plan se adapta a tu nivel actual y progresamos a tu ritmo.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿Y si tengo intolerancias alimentarias?</div>
+            <div class="faq-answer">Tu dieta se hace alrededor de lo que puedes y quieres comer. Intolerancias, preferencias, horarios... todo se tiene en cuenta desde el primer día.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿Cómo se realizan las revisiones semanales?</div>
+            <div class="faq-answer">Cada semana me enviarás tus datos de progreso (peso, sensaciones, fotos de control opcionales) y videos de tus levantamientos si tienes dudas con la técnica. Con eso evalúo y ajusto las cargas, macros o ejercicios para la siguiente semana.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿Tengo que entrenar sí o sí en un gimnasio?</div>
+            <div class="faq-answer">No es obligatorio. Si entrenas en casa, en un parque o cuentas con material limitado (mancuernas, bandas de resistencia), diseñaré el plan adaptado al equipamiento exacto que tengas disponible para asegurar el máximo estímulo.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿Qué pasa si viajo, me enfermo o no puedo entrenar una semana?</div>
+            <div class="faq-answer">La vida real pasa y el plan es flexible. Si te enfermas, priorizamos la recuperación; si viajas, adaptamos la rutina para hotel o mantenimiento. Solo me avisas por WhatsApp y reestructuramos los objetivos sin que pierdas tu progreso.</div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section reveal">
+        <h2 class="section-title" style="margin-bottom: 10px;">Deja de pensarlo. Empieza hoy.</h2>
+        <p style="color: var(--text-muted);">Las plazas son limitadas debido al seguimiento individual. Escríbeme y diseñemos tu cambio.</p>
+        
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('¡Formulario enviado con éxito! Luna se contactará contigo en menos de 24 horas.');">
+            <div class="form-group">
+                <input type="text" placeholder="Tu Nombre" required>
+            </div>
+            <div class="form-group">
+                <input type="tel" placeholder="Tu WhatsApp (con código de país)" required>
+            </div>
+            <div class="form-group">
+                <textarea rows="4" placeholder="Cuéntame brevemente tu objetivo principal (bajar de peso, ganar masa muscular, etc.)" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">Quiero mi Plan Personalizado</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© Desarrollado por Luca Baldiviezo.</p>
+    </footer>
+
+    <script>
+        // --- INTERACTIVIDAD: MODO CLARO / OSCURO ---
+        const themeBtn = document.getElementById('themeBtn');
+        
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeBtn.textContent = '☀';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            let currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                themeBtn.textContent = '⏾';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeBtn.textContent = '☀';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // --- INTERACTIVIDAD: PASOS SINCRO CON IMAGEN lateral ---
+        const stepItems = document.querySelectorAll('.step-item');
+        const stepImage = document.getElementById('stepImage');
+
+        stepItems.forEach(item => {
+            const header = item.querySelector('.step-header');
+            header.addEventListener('click', () => {
+                stepItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                const newImgSrc = item.getAttribute('data-img');
+                stepImage.style.opacity = 0;
+                setTimeout(() => {
+                    stepImage.src = newImgSrc;
+                    stepImage.style.opacity = 1;
+                }, 200);
+            });
+        });
+
+        // --- INTERACTIVIDAD: FAQ ACORDEÓN ---
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) otherItem.classList.remove('active');
+                });
+                item.classList.toggle('active');
+            });
+        });
+
+        // --- INTERACTIVIDAD: ANIMACIÓN AL RECARGAR Y AL HACER SCROLL ---
+        const registrarRevelacion = () => {
+            const elementosAAnimar = document.querySelectorAll('.reveal');
+
+            const opciones = {
+                root: null, // utiliza el viewport del dispositivo
+                rootMargin: '0px',
+                threshold: 0.15 // Se activa cuando el 15% del elemento ingresa a la pantalla
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Deja de observarlo para que no se repita la animación
+                    }
+                });
+            }, opciones);
+
+            elementosAAnimar.forEach(elemento => {
+                observer.observe(elemento);
+            });
+        };
+
+        // Ejecutar la inicialización del observer una vez cargado el DOM
+        document.addEventListener('DOMContentLoaded', registrarRevelacion);
+    </script>
+</body>
+</html>
